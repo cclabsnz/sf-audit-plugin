@@ -3685,6 +3685,91 @@ export const CHECK_NZ_CITATIONS: Record<string, CheckNzCitations> = {
       }
     ]
   },
+  "oauth-retiring-flow-usage": {
+    "scf": [
+      "IAC-37",
+      "IAC-14.2"
+    ],
+    "hsup": [
+      {
+        "id": "HSUP34",
+        "basis": "direct",
+        "reason": "HSUP34 statement: 'circumventing the authentication process is prevented'; the username-password flow issues tokens from a raw username and password without MFA, and these integrations still use it successfully.",
+        "findings": [
+          "oauth-username-password-in-use"
+        ]
+      },
+      {
+        "id": "HSUP44",
+        "basis": "direct",
+        "reason": "HSUP44 guidance: 'enabling secure or robust authentication and authorisation i.e., OAuth2 for SSO with OpenID connect'; the password and user-agent grants are the non-robust OAuth flows, and these apps still sign in with them.",
+        "findings": [
+          "oauth-username-password-in-use",
+          "oauth-user-agent-in-use"
+        ]
+      }
+    ],
+    "hml": [
+      "HML39",
+      "HML52"
+    ],
+    "nzism": [
+      {
+        "section": "14.3",
+        "basis": "scf",
+        "controls": [
+          "14.3.13.C.01",
+          "14.3.13.C.02",
+          "14.3.13.C.03"
+        ],
+        "findings": [
+          "oauth-username-password-in-use"
+        ]
+      },
+      {
+        "section": "16.1",
+        "basis": "scf",
+        "controls": [
+          "16.1.29.C.02",
+          "16.1.34.C.02",
+          "16.1.36.C.01",
+          "16.1.36.C.02",
+          "16.1.36.C.03",
+          "16.1.37.C.01",
+          "16.1.38.C.01",
+          "16.1.40.C.01",
+          "16.1.41.C.01",
+          "16.1.41.C.02",
+          "16.1.42.C.01"
+        ],
+        "findings": [
+          "oauth-username-password-in-use"
+        ]
+      },
+      {
+        "section": "16.7",
+        "basis": "scf",
+        "controls": [
+          "16.7.42.C.01",
+          "16.7.42.C.04"
+        ],
+        "findings": [
+          "oauth-username-password-in-use"
+        ]
+      },
+      {
+        "section": "23.3",
+        "basis": "scf",
+        "controls": [
+          "23.3.19.C.01",
+          "23.3.19.C.02"
+        ],
+        "findings": [
+          "oauth-username-password-in-use"
+        ]
+      }
+    ]
+  },
   "oauth-token-inventory": {
     "scf": [
       "IAC-14.5",
@@ -4306,6 +4391,25 @@ export const CHECK_NZ_CITATIONS: Record<string, CheckNzCitations> = {
         ]
       }
     ]
+  },
+  "shared-user-email": {
+    "scf": [
+      "IAC-10"
+    ],
+    "hsup": [
+      {
+        "id": "HSUP34",
+        "basis": "direct",
+        "reason": "HSUP34 statement: 'circumventing the authentication process is prevented'; whoever reads a shared mailbox can reset the password of every account registered to it, which completes a login wherever MFA or SSO is not enforced.",
+        "findings": [
+          "shared-user-email-found"
+        ]
+      }
+    ],
+    "hml": [
+      "HML39"
+    ],
+    "nzism": []
   },
   "sharing-model": {
     "scf": [

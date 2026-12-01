@@ -48,6 +48,8 @@ import { TrustedIPRangesCheck } from './impl/TrustedIPRangesCheck.js';
 import { AnonymousApexAuditCheck } from './impl/AnonymousApexAuditCheck.js';
 import { DebugLogAccessCheck } from './impl/DebugLogAccessCheck.js';
 import { ConnectedAppInactivityCheck } from './impl/ConnectedAppInactivityCheck.js';
+import { OauthRetiringFlowUsageCheck } from './impl/OauthRetiringFlowUsageCheck.js';
+import { SharedUserEmailCheck } from './impl/SharedUserEmailCheck.js';
 import { OauthTokenInventoryCheck } from './impl/OauthTokenInventoryCheck.js';
 import { MyDomainLoginPolicyCheck } from './impl/MyDomainLoginPolicyCheck.js';
 import { InternalUserMfaCheck } from './impl/InternalUserMfaCheck.js';
@@ -130,6 +132,7 @@ export const CHECKS: SecurityCheck[] = [
   new ApiLimitsCheck(),            // no deps
   new AuditTrailCheck(),           // no deps
   new InactiveUsersCheck(),        // no deps
+  new SharedUserEmailCheck(),      // no deps; SOQL: User
   new PasswordSessionPolicyCheck(), // reads: healthCheckRisks
   new IpRestrictionsCheck(),       // no deps
   new GuestUserAccessCheck(),      // reads: healthCloudInstalled
@@ -217,6 +220,7 @@ export const CHECKS: SecurityCheck[] = [
   new DeploymentIdentityCheck(),   // reads connectedAppNames
   new ApexLoggingCheck(),          // reads apexBodies + scheduledApexClassNames
   new ConnectedAppInactivityCheck(), // reads connectedAppNames
+  new OauthRetiringFlowUsageCheck(), // reads connectedAppNames; LoginHistory by LoginSubType
   new OauthTokenInventoryCheck(),    // reads connectedAppNames; standing tokens LoginHistory cannot see
   new ApexCrudFLSCheck(),          // reads apexBodies
   new GuestExecutableApexCheck(),  // reads apexBodies — guest-reachable Apex sharing

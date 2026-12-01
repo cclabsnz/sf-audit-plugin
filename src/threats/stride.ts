@@ -26,6 +26,8 @@ export const CHECK_STRIDE_MAP: Record<string, StrideCategory[]> = {
   'connected-app-scope':                ['E', 'S'],
   'connected-app-inactivity':           ['S'],
   'inactive-users':                     ['S'],
+  'shared-user-email':                  ['S'],
+  'oauth-retiring-flow-usage':          ['S'],
   'certificate-expiry':                 ['D', 'S'],
   'external-credentials':               ['S', 'I'],
   'api-client-permission':              ['S', 'E'],

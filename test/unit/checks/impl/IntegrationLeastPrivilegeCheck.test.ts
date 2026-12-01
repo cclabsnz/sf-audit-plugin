@@ -76,10 +76,14 @@ function makeCtx(opts: Opts): AuditContext {
   } as any;
 }
 
+// Relative, not a fixed date: a fixed date drifts past the 90-day dormancy line and the
+// "recently used" fixture starts reading as dormant.
+const RECENT_LOGIN = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString();
+
 const SVC = [{
   Id: '005a', Username: 'svc.api@acme.com',
   Profile: { Name: 'Integration', UserLicense: { Name: 'Salesforce' } },
-  LastLoginDate: '2026-08-25T00:00:00.000Z', CreatedDate: '2020-01-01T00:00:00.000Z',
+  LastLoginDate: RECENT_LOGIN, CreatedDate: '2020-01-01T00:00:00.000Z',
 }];
 
 // Seven verified fields only — PermissionsViewSetup and PermissionsManageProfilesPermissionsets
@@ -225,7 +229,7 @@ describe('IntegrationLeastPrivilegeCheck — dormancy and protocol', () => {
       {
         Id: '005b', Username: 'integration.svc@acme.com',
         Profile: { Name: 'Integration', UserLicense: { Name: 'Salesforce' } },
-        LastLoginDate: '2026-08-25T00:00:00.000Z', CreatedDate: '2020-01-01T00:00:00.000Z',
+        LastLoginDate: RECENT_LOGIN, CreatedDate: '2020-01-01T00:00:00.000Z',
       },
     ];
     const r = await check.run(makeCtx({
@@ -504,7 +508,7 @@ describe('IntegrationLeastPrivilegeCheck — the passing path', () => {
     const many = Array.from({ length: 200 }, (_, i) => ({
       Id: `005x${String(i).padStart(11, '0')}`, Username: `integration${i}@acme.com`,
       Profile: { Name: 'Integration', UserLicense: { Name: 'Salesforce' } },
-      LastLoginDate: '2026-08-25T00:00:00.000Z', CreatedDate: '2020-01-01T00:00:00.000Z',
+      LastLoginDate: RECENT_LOGIN, CreatedDate: '2020-01-01T00:00:00.000Z',
     }));
     const r = await check.run(makeCtx({ users: many, psa: [] }));
     expect(r.findings[0].id).toBe('integration-least-privilege-ok');

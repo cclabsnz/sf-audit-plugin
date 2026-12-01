@@ -9,6 +9,30 @@ published note and carries the signed provenance attestation and CycloneDX SBOM 
 
 ## [Unreleased]
 
+Two new checks, 111 in all.
+
+### Added
+
+- **oauth-retiring-flow-usage:** lists the apps that signed in through the OAuth username-password,
+  user-agent (including hybrid) or device flows in the last 90 days, from LoginHistory grouped by
+  application, `LoginSubType` and `Status`. Successful username-password and user-agent sign-ins are
+  HIGH, one finding each: Salesforce retires the username-password flow for connected apps and the
+  user-agent flows on 20 February 2027. Apps whose attempts all failed are MEDIUM, as already broken
+  or blocked, so an org that has blocked the flow is not told to block it. Device-flow logins by an
+  app that is also a connected app are HIGH, since 30 November 2026 the device flow works only for
+  local external client apps with a qualifying callback URL; other device-flow apps are LOW, for
+  confirmation, and an unreadable connected app inventory makes them inconclusive. Complements
+  `oauth-device-and-asset-token-flows`, which reads only the org setting.
+- **shared-user-email:** flags active internal users who share an email address (MEDIUM), since one
+  mailbox then receives every password reset for those accounts, a takeover wherever MFA or SSO is
+  not enforced, and, outside sandboxes, placeholder addresses ending in `.invalid` or at
+  `example.com` (LOW).
+
+### Fixed
+
+- A test fixture used a fixed last-login date that has now passed the 90-day dormancy line, so the
+  "recently used" integration account read as dormant. It now uses a date relative to the run.
+
 ## [v1.29.0](https://github.com/cclabsnz/sf-audit-plugin/releases/tag/v1.29.0) — 2026-11-19
 
 Fixes to checks that reported findings their evidence did not support. Several severities drop, so

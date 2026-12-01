@@ -31,6 +31,7 @@ const BY_DOMAIN: Record<Domain, readonly string[]> = {
     'password-session-policy',
     'ip-restrictions',
     'sso-enforcement',
+    'shared-user-email',
     'mfa-enforcement',
     'certificate-expiry',
     'trusted-ip-ranges',
@@ -120,6 +121,7 @@ const BY_DOMAIN: Record<Domain, readonly string[]> = {
     'package-post-install-supply-chain',
     'deployment-identity',
     'connected-app-inactivity',
+    'oauth-retiring-flow-usage',
     'oauth-token-inventory',
   ],
   'Secrets & Credential Storage': [
