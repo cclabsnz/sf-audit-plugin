@@ -166,7 +166,7 @@ The ATT&CK table below is the draft. The verified mapping is pinned to Enterpris
 
 | STRIDE | Example checks (primary category); finding-level overrides in brackets |
 |---|---|
-| S | `mfa-enforcement`, `sso-enforcement`, `login-session`, `password-session-policy`, `auth-providers` |
+| S | `mfa-enforcement`, `sso-enforcement`, `login-session`, `password-session-policy`, `auth-providers`, `shared-user-email`, `oauth-retiring-flow-usage` |
 | T | `deployment-identity`, `installed-packages` [`guest-user-write-access` from `guest-user-access`] |
 | R | `audit-trail`, `field-history-tracking`, `event-monitoring`, `apex-logging`, `siem-integration` |
 | I | `sharing-model`, `field-level-security`, `content-links`, `hardcoded-credentials`, `guest-user-access` |

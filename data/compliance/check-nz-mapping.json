@@ -2431,6 +2431,76 @@
    }
   ]
  },
+ "oauth-retiring-flow-usage": {
+  "scf": [
+   "IAC-37",
+   "IAC-14.2"
+  ],
+  "scfReason": "Integrations still sign in through the OAuth username-password flow, which sends a raw password to the token endpoint and so skips browser MFA and SSO, or through the user-agent flows, which return tokens in the URL.",
+  "hsup": [
+   {
+    "id": "HSUP34",
+    "basis": "direct",
+    "reason": "HSUP34 statement: 'circumventing the authentication process is prevented'; the username-password flow issues tokens from a raw username and password without MFA, and these integrations still use it successfully.",
+    "findings": [
+     "oauth-username-password-in-use"
+    ]
+   },
+   {
+    "id": "HSUP44",
+    "basis": "direct",
+    "reason": "HSUP44 guidance: 'enabling secure or robust authentication and authorisation i.e., OAuth2 for SSO with OpenID connect'; the password and user-agent grants are the non-robust OAuth flows, and these apps still sign in with them.",
+    "findings": [
+     "oauth-username-password-in-use",
+     "oauth-user-agent-in-use"
+    ]
+   }
+  ],
+  "hsupExcluded": [],
+  "nzismExcluded": [
+   {
+    "section": "16.4",
+    "reason": "16.4 covers privileged access management; an integration signing in with a retiring OAuth flow says nothing about privilege."
+   }
+  ],
+  "nzismDirect": [],
+  "nzismControlsExcluded": [
+   {
+    "id": "16.7.42.C.07",
+    "reason": "These cover MFA design, policy integration and user training; LoginHistory usage of an OAuth flow does not evidence them."
+   },
+   {
+    "id": "16.7.43.C.01",
+    "reason": "These cover MFA design, policy integration and user training; LoginHistory usage of an OAuth flow does not evidence them."
+   },
+   {
+    "id": "16.7.44.C.01",
+    "reason": "These cover MFA design, policy integration and user training; LoginHistory usage of an OAuth flow does not evidence them."
+   },
+   {
+    "id": "16.7.42.C.05",
+    "reason": "Phishing-resistant MFA is measured only by mfa-method-strength."
+   },
+   {
+    "id": "16.7.42.C.06",
+    "reason": "Phishing-resistant MFA is measured only by mfa-method-strength."
+   }
+  ],
+  "nzismScope": {
+   "14.3": [
+    "oauth-username-password-in-use"
+   ],
+   "16.1": [
+    "oauth-username-password-in-use"
+   ],
+   "16.7": [
+    "oauth-username-password-in-use"
+   ],
+   "23.3": [
+    "oauth-username-password-in-use"
+   ]
+  }
+ },
  "oauth-token-inventory": {
   "scf": [
    "IAC-14.5",
@@ -3133,6 +3203,39 @@
    }
   ],
   "note": "16.1.40.C.01 ('invalidating any session tokens') is the fitting 16.1 control for the session settings, but SCF does not derive it for this check and the derived 16.1 controls are password policy, so 16.1 is excluded rather than rebased."
+ },
+ "shared-user-email": {
+  "scf": [
+   "IAC-10"
+  ],
+  "scfReason": "Several active accounts share one email address, so the password reset and verification channel for each is one mailbox rather than the account holder.",
+  "hsup": [
+   {
+    "id": "HSUP34",
+    "basis": "direct",
+    "reason": "HSUP34 statement: 'circumventing the authentication process is prevented'; whoever reads a shared mailbox can reset the password of every account registered to it, which completes a login wherever MFA or SSO is not enforced.",
+    "findings": [
+     "shared-user-email-found"
+    ]
+   }
+  ],
+  "hsupExcluded": [
+   {
+    "id": "HSUP36",
+    "reason": "HSUP36 concerns who holds privileged access; a shared reset address is an authenticator recovery weakness, whatever the accounts' privileges."
+   }
+  ],
+  "nzismExcluded": [
+   {
+    "section": "16.3",
+    "reason": "IAC-10 derives the privileged access sections; a shared reset address weakens account recovery for any account, privileged or not, so the finding is not evidence on privileged access controls."
+   },
+   {
+    "section": "16.4",
+    "reason": "IAC-10 derives the privileged access sections; a shared reset address weakens account recovery for any account, privileged or not, so the finding is not evidence on privileged access controls."
+   }
+  ],
+  "nzismDirect": []
  },
  "sharing-model": {
   "scf": [

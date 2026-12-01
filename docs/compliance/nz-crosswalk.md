@@ -954,6 +954,21 @@ SCF: IAC-37, IAC-14.2. An unblocked OAuth Username-Password Flow lets clients ob
 
 Excluded from SCF: NZISM 16.7.42.C.07 (These cover MFA design, policy integration and user training; no org setting evidences them.); NZISM 16.7.43.C.01 (These cover MFA design, policy integration and user training; no org setting evidences them.); NZISM 16.7.44.C.01 (These cover MFA design, policy integration and user training; no org setting evidences them.); NZISM 16.7.42.C.05 (Phishing-resistant MFA is measured only by mfa-method-strength.); NZISM 16.7.42.C.06 (Phishing-resistant MFA is measured only by mfa-method-strength.)
 
+## `oauth-retiring-flow-usage`
+
+SCF: IAC-37, IAC-14.2. Integrations still sign in through the OAuth username-password flow, which sends a raw password to the token endpoint and so skips browser MFA and SSO, or through the user-agent flows, which return tokens in the URL.
+
+| Cites | HML pair | Basis | Reason |
+|---|---|---|---|
+| HSUP34 Information Authentication | HML39 | direct, only on `oauth-username-password-in-use` | HSUP34 statement: 'circumventing the authentication process is prevented'; the username-password flow issues tokens from a raw username and password without MFA, and these integrations still use it successfully. |
+| HSUP44 Use of application & programming interface (API) | HML52 | direct, only on `oauth-username-password-in-use`, `oauth-user-agent-in-use` | HSUP44 guidance: 'enabling secure or robust authentication and authorisation i.e., OAuth2 for SSO with OpenID connect'; the password and user-agent grants are the non-robust OAuth flows, and these apps still sign in with them. |
+| NZISM 14.3 Web Applications | | scf, only on `oauth-username-password-in-use` | 14.3.13.C.01, 14.3.13.C.02, 14.3.13.C.03 |
+| NZISM 16.1 Identification, Authentication and Authorisation | | scf, only on `oauth-username-password-in-use` | 16.1.29.C.02, 16.1.34.C.02, 16.1.36.C.01, 16.1.36.C.02, 16.1.36.C.03, 16.1.37.C.01, 16.1.38.C.01, 16.1.40.C.01, 16.1.41.C.01, 16.1.41.C.02, 16.1.42.C.01 |
+| NZISM 16.7 Multi-Factor Authentication | | scf, only on `oauth-username-password-in-use` | 16.7.42.C.01, 16.7.42.C.04 |
+| NZISM 23.3 Identity Management and Access Control | | scf, only on `oauth-username-password-in-use` | 23.3.19.C.01, 23.3.19.C.02 |
+
+Excluded from SCF: NZISM 16.4 (16.4 covers privileged access management; an integration signing in with a retiring OAuth flow says nothing about privilege.); NZISM 16.7.42.C.07 (These cover MFA design, policy integration and user training; LoginHistory usage of an OAuth flow does not evidence them.); NZISM 16.7.43.C.01 (These cover MFA design, policy integration and user training; LoginHistory usage of an OAuth flow does not evidence them.); NZISM 16.7.44.C.01 (These cover MFA design, policy integration and user training; LoginHistory usage of an OAuth flow does not evidence them.); NZISM 16.7.42.C.05 (Phishing-resistant MFA is measured only by mfa-method-strength.); NZISM 16.7.42.C.06 (Phishing-resistant MFA is measured only by mfa-method-strength.)
+
 ## `oauth-token-inventory`
 
 SCF: IAC-14.5, IAC-12.1, AST-04. Long-unused standing OAuth tokens, and tokens held by apps missing from the connected app inventory, show cached authenticators not expired and app access not inventoried or reviewed.
@@ -1172,6 +1187,16 @@ SCF: WEB-11, CFG-04. Clickjack, CSRF, session-lock or XSS protections are disabl
 Excluded from SCF: HSUP14 (The check grades runtime security settings against a baseline (HSUP52); it does not evidence system design.); HSUP46 (Network security covers networks and network devices; browser and session settings are not network management.); NZISM 11.1 (Bluetooth communications; unrelated to browser session settings.); NZISM 11.8 (Multifunction devices, printers and fax; unrelated.); NZISM 15.2 (Email infrastructure; unrelated.); NZISM 16.7 (MFA; the check grades clickjack, CSRF, XSS and content-sniffing, not MFA.); NZISM 18.1 (Network device management; unrelated.); NZISM 20.2 (Virtualisation; unrelated.); NZISM 22.1 (Agency-owned mobile devices; unrelated.); NZISM 23.2 (Public cloud governance and risk assessment; the check reads specific browser security settings, not governance.); NZISM 14.3 (14.3.7.C.01 is 'disable the automatic launching of files downloaded'; the check reads clickjack, CSRF and XSS settings.); NZISM 14.1 (Standard operating environments for workstations; not org browser security settings.); NZISM 16.1 (The SCF-derived 16.1.31.C.03 to C.05 are password policy; the check does not read password settings.)
 
 Note: 16.1.40.C.01 ('invalidating any session tokens') is the fitting 16.1 control for the session settings, but SCF does not derive it for this check and the derived 16.1 controls are password policy, so 16.1 is excluded rather than rebased.
+
+## `shared-user-email`
+
+SCF: IAC-10. Several active accounts share one email address, so the password reset and verification channel for each is one mailbox rather than the account holder.
+
+| Cites | HML pair | Basis | Reason |
+|---|---|---|---|
+| HSUP34 Information Authentication | HML39 | direct, only on `shared-user-email-found` | HSUP34 statement: 'circumventing the authentication process is prevented'; whoever reads a shared mailbox can reset the password of every account registered to it, which completes a login wherever MFA or SSO is not enforced. |
+
+Excluded from SCF: HSUP36 (HSUP36 concerns who holds privileged access; a shared reset address is an authenticator recovery weakness, whatever the accounts' privileges.); NZISM 16.3 (IAC-10 derives the privileged access sections; a shared reset address weakens account recovery for any account, privileged or not, so the finding is not evidence on privileged access controls.); NZISM 16.4 (IAC-10 derives the privileged access sections; a shared reset address weakens account recovery for any account, privileged or not, so the finding is not evidence on privileged access controls.)
 
 ## `sharing-model`
 

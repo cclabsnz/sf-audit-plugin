@@ -34,7 +34,7 @@ Supporting code per command: `src/apps/` (audit apps), `src/timeline/` (audit ti
 
 ## Security checks
 
-All 109 checks are registered, in run order, in `CHECKS` in src/checks/registry.ts. Order matters:
+All 111 checks are registered, in run order, in `CHECKS` in src/checks/registry.ts. Order matters:
 a check that reads a cache key must run after the check that writes it (`CheckEngine` enforces
 this). Grouped by each check's declared `category`. Interface: src/checks/SecurityCheck.ts.
 
@@ -76,6 +76,7 @@ this). Grouped by each check's declared `category`. Interface: src/checks/Securi
 | `installed-packages` | Installed Packages | Inventories installed managed and unmanaged packages; flags unmanaged packages and beta releases in production | src/checks/impl/InstalledPackagesCheck.ts |
 | `connected-app-scope` | Connected App OAuth Scopes & Token Policy | Flags connected apps granting Full OAuth scope or using infinite refresh token policies | src/checks/impl/ConnectedAppScopeCheck.ts |
 | `connected-app-inactivity` | Inactive Connected Apps | Flags connected apps with no OAuth logins in the past 90 days | src/checks/impl/ConnectedAppInactivityCheck.ts |
+| `oauth-retiring-flow-usage` | Retiring OAuth Flows in Use | Lists the apps that signed in through the OAuth username-password, user-agent or device flows in the last 90 days, from LoginHistory | src/checks/impl/OauthRetiringFlowUsageCheck.ts |
 | `oauth-token-inventory` | Standing OAuth Token Inventory | Inventories live OAuth tokens per app | src/checks/impl/OauthTokenInventoryCheck.ts |
 
 ### Authentication
@@ -83,6 +84,7 @@ this). Grouped by each check's declared `category`. Interface: src/checks/Securi
 | Check id | Name | Purpose | File |
 |---|---|---|---|
 | `sso-enforcement` | SSO Enforcement | Detects username-password logins indicating SSO is not org-wide enforced | src/checks/impl/SsoEnforcementCheck.ts |
+| `shared-user-email` | Shared and Placeholder User Emails | Flags active internal users who share an email address, where one mailbox receives every password reset, and placeholder addresses | src/checks/impl/SharedUserEmailCheck.ts |
 | `mfa-enforcement` | MFA for External Users | Checks that external/portal users with data access have MFA enforced | src/checks/impl/MfaEnforcementCheck.ts |
 | `certificate-expiry` | Certificate Expiry | Checks installed certificates for impending expiry (30 / 90 / 180 day thresholds) | src/checks/impl/CertificateExpiryCheck.ts |
 | `trusted-ip-ranges` | Trusted IP Ranges | Identifies trusted IP ranges that completely bypass MFA, including overly broad ranges | src/checks/impl/TrustedIPRangesCheck.ts |
