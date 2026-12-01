@@ -9,6 +9,8 @@ published note and carries the signed provenance attestation and CycloneDX SBOM 
 
 ## [Unreleased]
 
+## [v1.30.0](https://github.com/cclabsnz/sf-audit-plugin/releases/tag/v1.30.0) — 2026-12-02
+
 Two new checks, 111 in all.
 
 ### Added
@@ -32,6 +34,13 @@ Two new checks, 111 in all.
 
 - A test fixture used a fixed last-login date that has now passed the 90-day dormancy line, so the
   "recently used" integration account read as dormant. It now uses a date relative to the run.
+
+### Security
+
+- The lockfile now resolves patched `cross-spawn`, `websocket-driver`, `ws` and `minimatch`, after new
+  advisories (2 critical, 6 high) against the versions it pinned. All are transitive and every fix is
+  inside the ranges upstream declares, so no dependency or override changed. The packed tarball,
+  installed as a user installs it, audits clean.
 
 ## [v1.29.0](https://github.com/cclabsnz/sf-audit-plugin/releases/tag/v1.29.0) — 2026-11-19
 
