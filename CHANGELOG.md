@@ -9,6 +9,25 @@ published note and carries the signed provenance attestation and CycloneDX SBOM 
 
 ## [Unreleased]
 
+## [v1.31.0](https://github.com/cclabsnz/sf-audit-plugin/releases/tag/v1.31.0) — 2026-12-02
+
+One new check, 112 in all.
+
+### Added
+
+- **omnistudio-security-enforcement:** reads the OmniStudio runtime security settings from Omni
+  Interaction Configuration and from each licensed managed package's General Settings custom setting
+  (`vlocity_cmt`, `vlocity_ins`, `vlocity_ps`, `omnistudio`). `RuntimeStrictSecurity` not on is
+  MEDIUM: it is off by default in Winter '27 and Salesforce turns it on by default in Spring '27, when
+  components that rely on the old access and callout behaviour can break. The remediation gives the
+  Component Assessment tool call for the org's runtime and data model. `RuntimeEnhancedSecurity` not on
+  is LOW. `EnforceCardDatasourceSecurity` set to false is HIGH, since Salesforce says turning it off
+  makes setup objects accessible to external users. An empty `OmniStudioGuestAllowedObjects` list with
+  a managed package and a live Experience Cloud site is LOW, and allowlisted objects that are always
+  blocked are INFO. Any of the February 2026 security settings set to false is MEDIUM. An INFO
+  inventory lists the settings found and both callout allowlists. Orgs without OmniStudio pass as not
+  in use, and a missing object or package settings object is never an error.
+
 ## [v1.30.0](https://github.com/cclabsnz/sf-audit-plugin/releases/tag/v1.30.0) — 2026-12-02
 
 Two new checks, 111 in all.
