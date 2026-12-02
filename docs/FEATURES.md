@@ -34,7 +34,7 @@ Supporting code per command: `src/apps/` (audit apps), `src/timeline/` (audit ti
 
 ## Security checks
 
-All 111 checks are registered, in run order, in `CHECKS` in src/checks/registry.ts. Order matters:
+All 112 checks are registered, in run order, in `CHECKS` in src/checks/registry.ts. Order matters:
 a check that reads a cache key must run after the check that writes it (`CheckEngine` enforces
 this). Grouped by each check's declared `category`. Interface: src/checks/SecurityCheck.ts.
 
@@ -58,6 +58,7 @@ this). Grouped by each check's declared `category`. Interface: src/checks/Securi
 |---|---|---|---|
 | `guest-user-access` | Guest User Access | Audits object permissions and sharing rules granted to unauthenticated guest users | src/checks/impl/GuestUserAccessCheck.ts |
 | `experience-cloud-site` | Experience Cloud Site Security | Checks live Experience Cloud sites for self-registration enabled (attacker account creation) and guest user presence | src/checks/impl/ExperienceCloudSiteCheck.ts |
+| `omnistudio-security-enforcement` | OmniStudio Security Enforcement | Reads the OmniStudio runtime security settings from Omni Interaction Configuration and each managed package's General Settings | src/checks/impl/OmniStudioSecurityEnforcementCheck.ts |
 | `guest-object-exposure` | Guest Object Exposure (Bulk Read via UI API) | Auto-discovers every object an unauthenticated guest can read in bulk via the UI API (GraphQL), including records exposed by guest... | src/checks/impl/GuestObjectExposureCheck.ts |
 | `guest-site-options` | Experience Cloud Guest Site Options | Checks Experience Cloud sites for guest file access and guest member visibility, which expose files and member identities to... | src/checks/impl/GuestSiteOptionsCheck.ts |
 | `guest-record-access-policy` | Secure Guest User Record Access | Confirms the platform enforces "Secure guest user record access" for orgs with guest users (always on since API 50.0) | src/checks/impl/GuestRecordAccessPolicyCheck.ts |

@@ -9,7 +9,7 @@
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/cclabsnz/sf-audit-plugin/badge)](https://securityscorecards.dev/viewer/?uri=github.com/cclabsnz/sf-audit-plugin)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-A read-only security audit for any Salesforce org, run from the Salesforce CLI (`sf`): 111 checks, an
+A read-only security audit for any Salesforce org, run from the Salesforce CLI (`sf`): 112 checks, an
 A–F grade, and a report your security team (or your client's) can act on.
 
 <a href="https://www.softwareinsights.dev/samples/sf-audit/sample-report.html"><img src="https://www.softwareinsights.dev/samples/sf-audit/sample-report.png" width="720" alt="sf-audit HTML report for a fictional org: grade F at 77 out of 100 and why, 42 open findings by severity, and user, code, integration and governance metrics" /></a>
@@ -80,7 +80,7 @@ guarantees here are checkable rather than asserted — see [Trust & verification
 sf audit security --target-org <orgAlias>
 ```
 
-Runs all 111 checks and writes an HTML report to the current directory. `sf audit list` prints every
+Runs all 112 checks and writes an HTML report to the current directory. `sf audit list` prints every
 check id.
 
 | Flag | Default | |
@@ -152,7 +152,7 @@ Then `/sf-audit:audit myOrg`, `/sf-audit:fix-first`, `/sf-audit:explain <id>` an
 
 ## What It Checks
 
-**111 read-only checks** across ten domains. Every finding is risk-rated CRITICAL → INFO, mapped to
+**112 read-only checks** across ten domains. Every finding is risk-rated CRITICAL → INFO, mapped to
 compliance controls, and correlated into [attack chains](#attack-chains). Coverage includes Data
 Cloud and Shield, inbound email handlers and package install handlers, and Apex findings say which
 control a class bypasses: record sharing, or CRUD/FLS.
@@ -162,7 +162,7 @@ control a class bypasses: record sharing, or CRUD/FLS.
 | Identity & Authentication | 17 |
 | Users, Permissions & Privilege | 14 |
 | Data Access & Sharing | 14 |
-| Guest & External-Facing Access | 13 |
+| Guest & External-Facing Access | 14 |
 | Integrations, Connected Apps & Deployments | 15 |
 | Monitoring & Threat Detection | 10 |
 | Apex & Code Security | 12 |

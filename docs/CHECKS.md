@@ -1,6 +1,6 @@
 # What it checks
 
-The audit runs **111 read-only checks**. The [README](../README.md#what-it-checks) summarises them by domain; this is the full inventory. Every finding is risk-rated (CRITICAL → INFO) and mapped to controls across the compliance frameworks (see [Compliance frameworks](#compliance-frameworks)). The checks are grouped into ten domains below.
+The audit runs **112 read-only checks**. The [README](../README.md#what-it-checks) summarises them by domain; this is the full inventory. Every finding is risk-rated (CRITICAL → INFO) and mapped to controls across the compliance frameworks (see [Compliance frameworks](#compliance-frameworks)). The checks are grouped into ten domains below.
 
 ## Org Health & Configuration
 | Check | What it looks for |
@@ -75,6 +75,7 @@ The audit runs **111 read-only checks**. The [README](../README.md#what-it-check
 | Guest Object Exposure (Bulk Read via UI API) | Auto-discovers guest-readable objects (incl. records exposed by guest ownership despite a Private OWD), then grades them by actual reach: UI-API-modelled objects whose records the guest owns are CRITICAL (GraphQL-pullable form submissions); records shared with guests, whatever the OWD (guest sharing rules, and manual, Apex or group shares left from before Winter '21, read from the object's share table, or a guest read `UserRecordAccess` confirms on up to 200 sampled records), are HIGH, since a guest rule is how a site publishes records on purpose; a public external OWD without a confirmed read is MEDIUM, since secure guest record access (enforced since Winter '21) means the OWD alone gives guests nothing; objects readable only in the sharing model but not UI-API-modelled (Calendar, AuthSession, etc.) are MEDIUM |
 | Guest-Executable Apex | Apex that guest profiles can run: CRITICAL when it, or a helper it calls, runs without sharing; HIGH when it switches off CRUD/FLS with SYSTEM_MODE. A class with no sharing keyword counts as running without sharing unless it (and any keyword-less parent) is saved at API 67.0 or later, or can be entered only through `@AuraEnabled` methods |
 | Experience Cloud Sites | Live sites with self-registration enabled and guest user presence |
+| OmniStudio Security Enforcement | OmniStudio strict and enhanced runtime checks not yet on (Salesforce turns them on in Spring '27), card data source enforcement turned off, an empty guest query allowlist with live sites, and security settings set to false |
 | Experience Cloud Guest Site Options | Guest file access and guest member visibility on live Experience Cloud sites; either setting on a site that is not live is reported apart, at LOW |
 | Secure Guest User Record Access | Confirms the platform enforces "Secure guest user record access" for orgs with guest users (always on since Winter '21 / API 50.0); guest-owned and guest-shared records are reported by Guest Object Exposure and Guest User Access |
 | Guest API & Bulk Access | Guest users granted API Enabled or Bulk API Hard Delete — programmatic bulk read/delete for unauthenticated visitors |

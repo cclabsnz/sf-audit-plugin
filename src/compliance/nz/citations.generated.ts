@@ -3802,6 +3802,25 @@ export const CHECK_NZ_CITATIONS: Record<string, CheckNzCitations> = {
       }
     ]
   },
+  "omnistudio-security-enforcement": {
+    "scf": [
+      "IAC-20"
+    ],
+    "hsup": [
+      {
+        "id": "HSUP09",
+        "basis": "direct",
+        "reason": "HSUP09 guidance: 'only authenticated and authorised personnel to access the information', on need-to-know and least privilege; with card data source enforcement off, guest and community users can query setup objects through Flexcard data sources.",
+        "findings": [
+          "omnistudio-card-datasource-security-off"
+        ]
+      }
+    ],
+    "hml": [
+      "HML10"
+    ],
+    "nzism": []
+  },
   "org-wide-email-spoofing": {
     "scf": [
       "NET-40.6",

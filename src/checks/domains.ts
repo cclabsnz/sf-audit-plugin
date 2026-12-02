@@ -92,6 +92,7 @@ const BY_DOMAIN: Record<Domain, readonly string[]> = {
     'experience-csp',
     'external-account-hierarchy-exposure',
     'guest-executable-apex',
+    'omnistudio-security-enforcement',
   ],
   'Apex & Code Security': [
     'hardcoded-credentials',

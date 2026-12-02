@@ -37,6 +37,7 @@ const OBJECTS = [
   'PermissionSetGroup', 'ApiAnomalyEventStore', 'ReportAnomalyEventStore',
   'SessionHijackingEventStore', 'CredentialStuffingEventStore', 'TwoFactorMethodsInfo', 'ReleaseUpdate',
   'Profile', 'Name', 'ApexClassMember', 'Report', 'Dashboard', 'Bot', 'BotVersion', 'PermissionSetTabSetting',
+  'OmniInteractionConfig', 'OmniProcess', 'OmniUiCard',
 ];
 
 // Picklists left without values in the snapshot (see describe below).
