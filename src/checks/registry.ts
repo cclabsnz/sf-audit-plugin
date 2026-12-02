@@ -63,6 +63,7 @@ import { ConnectedAppScopeCheck } from './impl/ConnectedAppScopeCheck.js';
 import { TransactionSecurityPolicyCheck } from './impl/TransactionSecurityPolicyCheck.js';
 import { FailedLoginCheck } from './impl/FailedLoginCheck.js';
 import { ExperienceCloudSiteCheck } from './impl/ExperienceCloudSiteCheck.js';
+import { OmniStudioSecurityEnforcementCheck } from './impl/OmniStudioSecurityEnforcementCheck.js';
 import { CustomLabelsCredentialCheck } from './impl/CustomLabelsCredentialCheck.js';
 import { ReportFolderAccessCheck } from './impl/ReportFolderAccessCheck.js';
 // Attack-chain ingredient checks
@@ -174,6 +175,7 @@ export const CHECKS: SecurityCheck[] = [
   new TransactionSecurityPolicyCheck(),   // automated threat detection policies
   new FailedLoginCheck(),                 // brute-force / credential stuffing detection
   new ExperienceCloudSiteCheck(),         // self-registration + guest access on live sites
+  new OmniStudioSecurityEnforcementCheck(), // no deps; OmniInteractionConfig, <ns>__GeneralSettings__c
   new CustomLabelsCredentialCheck(),      // credentials stored in globally-readable labels
   new ReportFolderAccessCheck(),          // public report folders — mass data exfiltration risk
   new EscalationPermsCheck(),             // priv-esc permission cluster (chain ingredient)

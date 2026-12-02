@@ -65,6 +65,7 @@ export const CHECK_META: Record<string, CheckMeta> = {
   'connected-app-scope':     { effort: 'moderate', impact: 'Full-scope OAuth grants and infinite refresh tokens make a single leaked token catastrophic.' },
   'transaction-security-policy': { effort: 'moderate', impact: 'Without transaction security policies, automated threats like bulk export or anomalous logins go unblocked.' },
   'failed-login-detection':  { effort: 'quick',    impact: 'No brute-force detection means credential-stuffing campaigns run unnoticed until they succeed.' },
+  'omnistudio-security-enforcement': { effort: 'moderate', impact: "OmniStudio components run without Salesforce's strict access and callout checks until Spring '27 turns them on, when components relying on the old behaviour can break; a disabled card data source check lets external users query setup objects." },
   'experience-cloud-site':   { effort: 'moderate', impact: 'Self-registration on live sites lets attackers create their own accounts to probe guest-accessible data.' },
   'custom-labels-credential':{ effort: 'quick',    impact: 'Credentials in custom labels are globally readable by all authenticated users via merge fields.' },
   'report-folder-access':    { effort: 'quick',    impact: 'Public report folders let any authenticated user view all reports and the data behind them: mass exfiltration.' },

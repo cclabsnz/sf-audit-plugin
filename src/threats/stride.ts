@@ -83,6 +83,7 @@ export const CHECK_STRIDE_MAP: Record<string, StrideCategory[]> = {
   'guest-user-visibility':              ['I'],
   'guest-api-access':                   ['I', 'T'],
   'experience-cloud-site':              ['I', 'S'],
+  'omnistudio-security-enforcement':    ['I', 'E'],
   'classic-sites':                      ['I'],
   'guest-traffic-anomaly':              ['I', 'R'],
   'debug-log-access':                   ['I'],

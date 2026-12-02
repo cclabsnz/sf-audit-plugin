@@ -983,6 +983,14 @@ Excluded from SCF: NZISM 8.4 (IT Equipment covers handling of physical IT equipm
 
 Note: The summary inventory finding is INFO; citations apply to the stale-token and not-in-inventory findings.
 
+## `omnistudio-security-enforcement`
+
+SCF: IAC-20. OmniStudio runtime access checks (object, field, sharing and Apex class enforcement, and the guest query allowlist) are not turned on or have been turned off, so OmniStudio components do not enforce the user's access.
+
+| Cites | HML pair | Basis | Reason |
+|---|---|---|---|
+| HSUP09 Access control | HML10 | direct, only on `omnistudio-card-datasource-security-off` | HSUP09 guidance: 'only authenticated and authorised personnel to access the information', on need-to-know and least privilege; with card data source enforcement off, guest and community users can query setup objects through Flexcard data sources. |
+
 ## `org-wide-email-spoofing`
 
 SCF: NET-40.6, NET-39, IAC-25. Org-wide addresses missing DKIM keys send unsigned mail that can be spoofed, and addresses open to all profiles let any user send as a shared organizational identity.

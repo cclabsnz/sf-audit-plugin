@@ -2556,6 +2556,25 @@
    }
   ]
  },
+ "omnistudio-security-enforcement": {
+  "scf": [
+   "IAC-20"
+  ],
+  "scfReason": "OmniStudio runtime access checks (object, field, sharing and Apex class enforcement, and the guest query allowlist) are not turned on or have been turned off, so OmniStudio components do not enforce the user's access.",
+  "hsup": [
+   {
+    "id": "HSUP09",
+    "basis": "direct",
+    "reason": "HSUP09 guidance: 'only authenticated and authorised personnel to access the information', on need-to-know and least privilege; with card data source enforcement off, guest and community users can query setup objects through Flexcard data sources.",
+    "findings": [
+     "omnistudio-card-datasource-security-off"
+    ]
+   }
+  ],
+  "hsupExcluded": [],
+  "nzismExcluded": [],
+  "nzismDirect": []
+ },
  "org-wide-email-spoofing": {
   "scf": [
    "NET-40.6",
