@@ -98,28 +98,38 @@ export function callArgs(code: string, open: number): string[] {
   return args;
 }
 
-/** The single literal a variable is assigned anywhere in the class, or undefined if not exactly one. */
-function resolveConstant(code: string, name: string): string | undefined {
-  const assign = new RegExp(`\\b${name}\\s*=\\s*'((?:[^'\\\\]|\\\\.)*)'\\s*;`, 'gi');
-  const values = new Set<string>();
-  for (const m of code.matchAll(assign)) values.add(m[1]);
-  // Any other assignment (a parameter, a method result) makes it dynamic.
-  const anyAssign = new RegExp(`\\b${name}\\s*=(?!=)`, 'gi');
-  const total = [...code.matchAll(anyAssign)].length;
-  return values.size === 1 && total === [...code.matchAll(assign)].length ? [...values][0] : undefined;
+/** Every `name = value` in the class, keyed by lower-cased name (Apex names are case-insensitive). */
+const ASSIGNMENT = /\b([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)\s*([^;]*);/g;
+
+function assignments(code: string): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const m of code.matchAll(ASSIGNMENT)) {
+    const name = m[1].toLowerCase();
+    out.set(name, [...(out.get(name) ?? []), m[2].trim()]);
+  }
+  return out;
 }
 
-function isLiteralKey(code: string, arg: string | undefined): boolean {
+/** The single literal a variable is assigned in the class; undefined if any assignment is not that literal. */
+function resolveConstant(assigned: Map<string, string[]>, name: string): string | undefined {
+  const values = assigned.get(name.toLowerCase()) ?? [];
+  const literals = new Set(values.map((v) => LITERAL.exec(v)?.[1]));
+  // A parameter, a method result or two different literals make it dynamic.
+  if (values.length === 0 || literals.size !== 1 || literals.has(undefined)) return undefined;
+  return [...literals][0];
+}
+
+function isLiteralKey(assigned: Map<string, string[]>, arg: string | undefined): boolean {
   if (!arg) return false;
   if (KEY_LITERAL.test(arg)) return true;
   if (!IDENT.test(arg)) return false;
-  const assigned = new RegExp(`\\b${arg}\\s*=\\s*(?:EncodingUtil\\s*\\.\\s*base64Decode|Blob\\s*\\.\\s*valueOf)\\s*\\(\\s*'`, 'i');
-  return assigned.test(code);
+  return (assigned.get(arg.toLowerCase()) ?? []).some((v) => KEY_LITERAL.test(v));
 }
 
 /** Every Crypto call in a class body, with its line, family and algorithm where it is resolvable. */
 export function findCryptoCalls(body: string): CryptoCall[] {
   const code = blankComments(body);
+  const assigned = assignments(code);
   const calls: CryptoCall[] = [];
   for (const m of code.matchAll(CALL)) {
     const spec = METHODS[m[1].toLowerCase()];
@@ -128,13 +138,13 @@ export function findCryptoCalls(body: string): CryptoCall[] {
     const args = callArgs(code, open);
     const first = args[0] ?? '';
     const literal = LITERAL.exec(first);
-    const algorithm = literal ? literal[1] : IDENT.test(first) ? resolveConstant(code, first) : undefined;
+    const algorithm = literal ? literal[1] : IDENT.test(first) ? resolveConstant(assigned, first) : undefined;
     calls.push({
       line: code.slice(0, m.index).split('\n').length,
       method: m[1],
       family: spec.family,
       algorithm,
-      literalKey: spec.keyArg !== undefined && isLiteralKey(code, args[spec.keyArg]),
+      literalKey: spec.keyArg !== undefined && isLiteralKey(assigned, args[spec.keyArg]),
     });
   }
   return calls;

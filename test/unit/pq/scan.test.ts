@@ -6,7 +6,7 @@ import { runPqScan } from '../../../src/pq/runScan.js';
 import { DEFAULT_PQ_CONFIG, parsePqConfig, shelfLifeOf } from '../../../src/pq/config.js';
 import { pqScore, MAX_ITEMS_SCORED } from '../../../src/pq/score.js';
 import { toPqFindings } from '../../../src/pq/tags.js';
-import { renderScanMarkdown, parseScanResult, type PqScanResult } from '../../../src/pq/scanResult.js';
+import { renderScanMarkdown, parseScanResult, cell, type PqScanResult } from '../../../src/pq/scanResult.js';
 import { renderPlaybook, moscaPriority } from '../../../src/pq/playbook/render.js';
 import type { Finding } from '../../../src/findings/Finding.js';
 import { RSA1024, RSA2048 } from '../../fixtures/pq/certs.js';
@@ -252,5 +252,12 @@ describe('expiry-watch export', () => {
       for (const k of itemSchema.required) expect(item).toHaveProperty(k);
       expect(itemSchema.properties.kind.enum).toContain(item.kind);
     }
+  });
+});
+
+describe('cell', () => {
+  // A backslash before a pipe would otherwise un-escape it and split the table row.
+  it('escapes backslashes, pipes and line breaks', () => {
+    expect(cell('a\\|b\nc')).toBe('a\\\\\\|b c');
   });
 });

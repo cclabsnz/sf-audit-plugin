@@ -58,9 +58,9 @@ export function needsReview(f: Finding): boolean {
 
 const RISK_ORDER = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFO'];
 
-/** Markdown cells cannot hold pipes or line breaks. */
+/** Markdown cells cannot hold pipes or line breaks; backslashes are escaped first so none is lost. */
 export function cell(text: string | undefined): string {
-  return (text ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+  return (text ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 }
 
 function findingBlock(f: Finding): string[] {
