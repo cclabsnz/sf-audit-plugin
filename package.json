@@ -1,6 +1,6 @@
 {
   "name": "@cclabsnz/sf-audit",
-  "version": "1.31.0",
+  "version": "1.32.0",
   "description": "Read-only Salesforce security audit for the sf CLI: 112 checks, attack-chain correlation, A-F risk grading, compliance mapping, free EventLogFile capture, and Guest User Anomaly investigation.",
   "keywords": [
     "salesforce",

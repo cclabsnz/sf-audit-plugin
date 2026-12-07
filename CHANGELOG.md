@@ -9,6 +9,35 @@ published note and carries the signed provenance attestation and CycloneDX SBOM 
 
 ## [Unreleased]
 
+## [v1.32.0](https://github.com/cclabsnz/sf-audit-plugin/releases/tag/v1.32.0) — 2026-12-07
+
+Post-quantum readiness: two new commands. `sf audit security` is unchanged: same checks, score and grade.
+
+### Added
+
+- **`sf audit pq scan`:** inventories the cryptography an org's owner controls and classes each
+  finding CLASSICAL_WEAK (weak today), QUANTUM_VULNERABLE (any RSA or elliptic-curve key: sound today,
+  exposed to "harvest now, decrypt later") or HYGIENE (expiry, rotation), with a PQ Readiness Score
+  from 0 to 100. It reads certificates (key algorithm and size, parsed locally from the certificate),
+  SAML request signing (including legacy SHA-1 digests and single logout), connected apps that trust
+  an uploaded certificate, named and external credentials that use an org certificate, `Crypto` calls
+  in the org's own Apex classes with class and line (weak digests, AES-128/192, RSA-SHA1,
+  RSA/ECDSA signatures, hardcoded keys, and algorithms only a person can resolve), and every external
+  endpoint. Certificate expiry, http named credentials, remote site and CSP protocol and Shield tenant
+  secret findings are reused from the existing checks with a post-quantum class. Read-only. Formats:
+  `md`, `json`, `sarif`, and `expiry-watch`, which lists every certificate's expiry in the item shape
+  OrgPulse uses (`schemas/expiry-watch.schema.json`). `--pq-config` sets class weights, a data
+  shelf-life per integration and the Mosca assumptions; see `config/pq-config.sample.json`.
+- **`sf audit pq playbook`:** writes `PQ-MIGRATION-PLAYBOOK.md` from a scan JSON (or scans first):
+  executive summary, what Salesforce runs and what you own, shelf-life triage by Mosca's inequality,
+  an integration map, a crypto-agility target architecture, a phased plan, a vendor checklist, testing
+  and cutover, and an evidence pack carrying the scan's SHA-256.
+
+A longer RSA key or SHA-256 is never presented as a post-quantum fix: NIST IR 8547 (October 2026)
+deprecates RSA and elliptic-curve keys of every size after 2030 and disallows them after 2035.
+Not yet covered: generating fixes, Apex triggers, custom metadata and custom setting values, and
+external client app certificates. See the README's "Post-quantum readiness" section and `docs/PQ.md`.
+
 ## [v1.31.0](https://github.com/cclabsnz/sf-audit-plugin/releases/tag/v1.31.0) — 2026-12-02
 
 One new check, 112 in all.
