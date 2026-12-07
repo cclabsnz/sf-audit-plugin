@@ -316,6 +316,7 @@ Beyond the audit itself, the plugin ships these commands. Each is documented in
 | `sf audit explain` | Explain a check, or one finding from a run: what it affects, the attack chains it is part of, and the fix-first action that closes it. Offline |
 | `sf audit preflight` | Read the running user's effective permissions in one query and report which checks will produce a verdict and which will return inconclusive — **before** an audit is run |
 | `sf audit apps` | Read the `RestApi`, `BulkApi2`, `GraphQlQueryExecution` and `AuraRequest` event logs to compare what each connected app actually *uses* against what its run-as user is *granted*, per object and read/write, and suggest a least-privilege permission set. `--emit-permset <dir>` writes it as local `.permissionset-meta.xml` files for review; nothing is deployed |
+| `sf audit pq scan` / `sf audit pq playbook` | Post-quantum readiness: inventory the cryptography the org controls, score it, and write an org-specific migration playbook. Read-only. See [Post-quantum readiness](#post-quantum-readiness) |
 
 To triage captured logs for abuse patterns, pair `events pull` with the companion CLI
 **[sfelf-triage](https://github.com/cclabsnz/sfelf-triage)**, which reads this plugin's
@@ -331,6 +332,49 @@ logged in) as an HTML/Markdown/JSON report with evidence CSVs. Pass
 never fetches them. Use `--redact` before sharing beyond the client's security team. Bundles in
 `~/.sf/incidents` hold guest-traffic rows and linked-user details unencrypted, so handle them as
 sensitive data. A worked example: [investigating a Guest User Anomaly with sf-audit](https://www.softwareinsights.dev/posts/salesforce-guest-user-anomaly-investigation-sf-audit-incident/).
+
+### Post-quantum readiness
+
+`sf audit pq scan --target-org <alias>` lists the cryptography the org's owner controls:
+certificates (key algorithm, size, expiry), SAML request signing, connected apps that trust an
+uploaded certificate, named and external credentials that use one, `Crypto` calls in the org's own
+Apex classes (with class and line), hardcoded keys, and every external endpoint. It writes a
+Markdown and JSON report (`--format md,json,sarif`) with a PQ Readiness Score from 0 to 100.
+`sf audit pq playbook --from-scan <scan.json>` turns the JSON into `PQ-MIGRATION-PLAYBOOK.md`:
+shelf-life triage by Mosca's inequality, an integration map, a phased plan, a vendor checklist and
+an evidence pack with the scan's SHA-256. Both commands are read-only, and the checks never run as
+part of `sf audit security`, so its score and check count are unaffected.
+
+Every finding is in one of two classes, and they need different responses:
+
+- **CLASSICAL_WEAK: weak today.** RSA keys under 2048 bits, SHA-1 and MD5, RSA-SHA1 signatures,
+  http endpoints, keys written into Apex. These are weak whether or not a quantum computer ever
+  exists. Fix them now.
+- **QUANTUM_VULNERABLE: fine today, a problem later.** Any RSA or elliptic-curve key, at any size.
+  A large enough quantum computer could break these, so data recorded in transit today could be
+  decrypted later ("harvest now, decrypt later"). There is nothing to switch on in Salesforce yet;
+  plan the migration with the playbook.
+
+Moving SHA-1 to SHA-256, or a short RSA key to a longer one, fixes a classical weakness; it is not
+a post-quantum fix, and the report never presents it as one. NIST IR 8547 (October 2026)
+deprecates RSA and elliptic-curve keys of every size after 2030 and disallows them after 2035. Salesforce runs platform TLS and
+Shield Platform Encryption (AES-256), and neither is assessed. A third class, HYGIENE, covers
+certificate expiry and Shield key rotation.
+
+`--pq-config <file>` sets class weights, a data shelf-life (`short`, `medium`, `long`) for named
+integrations, credentials or hosts, and the Mosca assumptions (`migrationYears`,
+`quantumThreatYears`); see [config/pq-config.sample.json](config/pq-config.sample.json).
+`--format expiry-watch` also writes every certificate the scan found (org certificates, SAML
+identity provider certificates, credential certificates and connected-app JWT certificates) with
+its expiry date, in the item shape OrgPulse uses for expiry watches
+([schemas/expiry-watch.schema.json](schemas/expiry-watch.schema.json)). Generating fixes
+(`sf audit pq fix`) is not part of this release. Run it against a Developer Edition or
+scratch org first:
+
+```bash
+sf audit pq scan --target-org my-dev-org --output ./pq
+sf audit pq playbook --from-scan ./pq/sf-audit-pq-<orgId>-<timestamp>.json --output ./pq
+```
 
 ## Requirements
 

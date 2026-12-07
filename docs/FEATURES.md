@@ -27,10 +27,12 @@ Each is an oclif command under `src/commands`; the id is the path with spaces.
 | `audit timeline` | Rebuilds one actor's activity across captured event types, offline | `--org-id`, `--input`, `--window`, `--seed`, `--allow-shared-identity`, `--max-cardinality`, `--format csv,json,md` | src/commands/audit/timeline.ts |
 | `audit incident collect` | Collects a guest-filtered evidence bundle for a Guest User Anomaly investigation | `--since`, `--window`, `--event`, `--ip-ranges`, `--output` | src/commands/audit/incident/collect.ts |
 | `audit incident report` | Analyses an incident bundle offline and writes the report | `--bundle`, `--format html,md,json`, `--redact`, `--spike-ratio`, `--branding`, `--prepared-for` | src/commands/audit/incident/report.ts |
+| `audit pq scan` | Post-quantum readiness: inventories the cryptography the org controls, classes each finding, scores 0-100 | `--format md,json,sarif,expiry-watch`, `--output`, `--pq-config` | src/commands/audit/pq/scan.ts |
+| `audit pq playbook` | Writes PQ-MIGRATION-PLAYBOOK.md from a scan JSON, or scans first | `--from-scan`, `--output`, `--pq-config` | src/commands/audit/pq/playbook.ts |
 
 Supporting code per command: `src/apps/` (audit apps), `src/timeline/` (audit timeline),
 `src/incident/` (incident collect and report), `src/history/` (history, diff, run archive),
-`src/preflight/` (preflight).
+`src/preflight/` (preflight), `src/pq/` (pq scan and playbook; checks listed in [PQ.md](PQ.md)).
 
 ## Security checks
 

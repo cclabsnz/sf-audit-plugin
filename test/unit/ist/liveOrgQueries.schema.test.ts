@@ -1,9 +1,12 @@
 // IST visible rule test for spec/live-org-queries.md RULE-063 (INT-010, MN-050, MN-051).
 // Runs every registered check, in registry order, against a context that rejects any query the
 // captured Developer Edition schema would reject. Mocked responses alone never fail a bad query.
-import { CHECKS } from '../../../src/checks/registry.js';
+import { CHECKS as SECURITY_CHECKS } from '../../../src/checks/registry.js';
+import { PQ_CHECKS } from '../../../src/pq/registry.js';
 import { schemaCtx, validate, type Violation } from './support/schemaCtx.js';
 
+// The post-quantum checks query the same org and are held to the same schema.
+const CHECKS = [...SECURITY_CHECKS, ...PQ_CHECKS];
 const byCheck = new Map<string, Violation[]>();
 
 beforeAll(async () => {
