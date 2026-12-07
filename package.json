@@ -95,6 +95,9 @@
           },
           "incident": {
             "description": "Investigate Guest User Anomaly events: collect an evidence bundle, then report"
+          },
+          "pq": {
+            "description": "Post-quantum readiness: scan the cryptography an org controls, then write a migration playbook"
           }
         }
       }

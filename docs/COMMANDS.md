@@ -370,6 +370,21 @@ when a CI environment is detected the archive is skipped, since the runner's dis
 away and a shared runner would keep org data for the next job. Pass `--keep-history` to archive
 anyway, or `--no-history` to skip it on a local run.
 
+## `sf audit pq scan` and `sf audit pq playbook`
+
+| Command | Flags |
+|---|---|
+| `sf audit pq scan` | `--target-org` (required), `--format md,json,sarif,expiry-watch` (default `md,json`), `--output <dir>` (default `.`), `--pq-config <file>` |
+| `sf audit pq playbook` | `--from-scan <scan.json>` or `--target-org` (scans first and keeps the JSON), `--output <dir>`, `--pq-config <file>` (re-scores a `--from-scan` file) |
+
+Both are read-only. The scan JSON (`kind: "sf-audit-pq-scan"`, `schemaVersion: 1`) holds the
+findings, the score with its per-class breakdown, and the config used, so the score can be
+recomputed. `expiry-watch` writes `<name>.expiry-watch.json`: every certificate with its expiry,
+in OrgPulse's expiring-item shape and keys, plus `{ watch: "expiry", thresholds: [30, 14, 7, 1] }`
+(schema: `schemas/expiry-watch.schema.json`). The playbook is written as `PQ-MIGRATION-PLAYBOOK.md` and records the scan file's
+SHA-256 in its evidence section. Score formula, defaults and the Mosca triage are documented in
+`src/pq/score.ts` and `src/pq/playbook/render.ts`; the README explains the classes.
+
 ## `sf audit explain`
 
 Explains a check, or one finding from a run. Works offline.

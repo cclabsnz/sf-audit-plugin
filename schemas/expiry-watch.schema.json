@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cclabsnz/sf-audit-plugin/main/schemas/expiry-watch.schema.json",
+  "title": "ExpiryWatch",
+  "description": "Certificates found by sf audit pq scan, with their expiry, for an expiry monitor such as OrgPulse. Items follow OrgPulse's ExpiringItem shape and keys; `watch` follows OrgPulse's configure_watch input.",
+  "type": "object",
+  "required": ["kind", "schemaVersion", "generatedAt", "org", "watch", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "const": "sf-audit-expiry-watch" },
+    "schemaVersion": { "const": 1 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "org": {
+      "type": "object",
+      "required": ["id", "name", "instanceUrl"],
+      "additionalProperties": false,
+      "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "instanceUrl": { "type": "string" } }
+    },
+    "watch": {
+      "type": "object",
+      "required": ["watch", "thresholds"],
+      "additionalProperties": false,
+      "properties": {
+        "watch": { "const": "expiry" },
+        "thresholds": {
+          "description": "Days before expiry to alert, largest first.",
+          "type": "array", "minItems": 1, "maxItems": 10,
+          "items": { "type": "integer", "minimum": 1, "maximum": 365 }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "key", "label", "expiresAt", "basis", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["certificate", "saml-idp-cert", "credential-cert", "connected-app-cert"], "description": "connected-app-cert is not an OrgPulse kind yet." },
+          "key": { "type": "string", "description": "Stable id: certificate:<Id>, saml-idp-cert:<Id>, credential-cert:<Id>:cert|jwt, connected-app-cert:<Id>." },
+          "label": { "type": "string" },
+          "expiresAt": { "type": ["string", "null"], "format": "date-time" },
+          "basis": { "enum": ["field", "parsed"] },
+          "source": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    }
+  }
+}

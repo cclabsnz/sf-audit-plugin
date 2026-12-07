@@ -166,3 +166,6 @@ A small number of checks emit an **advisory** rather than a pass/fail verdict be
 - **"Administrators Can Log In as Any User"** is a true detection when SecuritySettings is readable; if the Metadata client is unavailable it degrades to a manual-verification advisory.
 
 Advisory findings are surfaced as `INFO` and never inflate the health score.
+
+
+The post-quantum checks run only under `sf audit pq scan` and are listed in [PQ.md](PQ.md).

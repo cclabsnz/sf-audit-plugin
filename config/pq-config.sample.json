@@ -1,0 +1,14 @@
+{
+  "shelfLife": {
+    "Health API": "long",
+    "fhir.health.example.org": "long",
+    "payments.example.com": "medium",
+    "Marketing Sync": "short"
+  },
+  "defaultShelfLife": "medium",
+  "migrationYears": 3,
+  "quantumThreatYears": 10,
+  "classWeights": { "CLASSICAL_WEAK": 1, "QUANTUM_VULNERABLE": 0.5, "HYGIENE": 0.25 },
+  "shelfLifeMultipliers": { "short": 0.5, "medium": 1, "long": 2 },
+  "shelfLifeYears": { "short": 1, "medium": 5, "long": 20 }
+}

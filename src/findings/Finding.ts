@@ -1,11 +1,15 @@
 import type { RiskLevel } from '@cclabsnz/sf-core';
 import type { Capability } from '../chains/Capability.js';
 import type { FindingThreats } from '../threats/types.js';
+import type { PqTag } from '../pq/types.js';
+import type { ExpiryWatchItem } from '../pq/expiryWatch.js';
 
 export interface AffectedItem {
   label: string;
   url?: string;
   note?: string;
+  /** Set by the PQ checks on certificates with an expiry, for the expiry-watch export. */
+  expiry?: ExpiryWatchItem;
 }
 
 export interface Finding {
@@ -54,4 +58,6 @@ export interface Finding {
   waived?: boolean;
   /** The check that produced this finding could not run or gather any evidence. */
   notAssessed?: boolean;
+  /** Post-quantum class, fix tier and references. Set only on `sf audit pq scan` findings. */
+  pq?: PqTag;
 }
